@@ -70,15 +70,17 @@ def construir_grafo_mst(df):
 def dibujar_grafo_spring(G):
     """
     Dibujo abstracto del grafo con NetworkX.
-    Usamos kamada_kawai_layout para evitar la dependencia de scipy.
+    Usamos circular_layout para evitar cualquier dependencia con scipy.
     """
     import matplotlib.pyplot as plt
 
+import utils.transport
+import utils.session
     fig, ax = plt.subplots(figsize=(6, 6))
 
-    # Layout que NO necesita scipy (a diferencia de spring_layout)
     if G.number_of_nodes() > 0:
-        pos = nx.kamada_kawai_layout(G)  # también podrías usar nx.circular_layout(G)
+        # <<< CAMBIO CLAVE: layout que NO usa scipy >>>
+        pos = nx.circular_layout(G)
     else:
         pos = {}
 
@@ -94,6 +96,7 @@ def dibujar_grafo_spring(G):
     ax.set_title(f"Grafo – {G.number_of_nodes()} nodos, {G.number_of_edges()} aristas")
     ax.axis("off")
     return fig
+
 
 
 def dibujar_mapa_folium(G, camino=None, solo_ruta=False):
@@ -452,6 +455,7 @@ st.sidebar.header("⚙️ Configuración del aplicativo")
 
 tipo_grafo = st.sidebar.selectbox("Tipo de grafo", ["k-NN", "MST"])
 k_vecinos = st.sidebar.slider("k vecinos (solo k-NN)", 1, 6, 3)
+
 
 
 
